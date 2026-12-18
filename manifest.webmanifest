@@ -1,0 +1,25 @@
+{
+  "name": "OpsCommand 360 — ITIL v4 & SRE Command Platform",
+  "short_name": "OpsCmd360",
+  "description": "60-module offline-first ITIL v4, Technical Product Support, SRE Observability, AI Copilot, Video Learning & Cert Readiness Studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0b1120",
+  "background_color": "#0b1120",
+  "categories": ["productivity", "developer", "education", "business"],
+  "icons": [
+    {
+      "src": "./opscommand-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "AI Video Learning Studio", "short_name": "Academy", "url": "./index.html#kb-video-academy" },
+    { "name": "Floating AI Copilot", "short_name": "Copilot", "url": "./index.html#sys-floating-copilot" },
+    { "name": "24/7 NOC Wallboard", "short_name": "NOC TV", "url": "./index.html#sys-ux-accessibility" }
+  ]
+}

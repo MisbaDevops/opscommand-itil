@@ -1,0 +1,47 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# API credentials
+secrets.json
+credentials.json
+api-keys.json
+config.local.js
+service-account*.json
+
+# AWS and SSH private keys
+*.pem
+*.ppk
+*.key
+.aws/
+
+# Dependencies
+node_modules/
+
+# Python
+venv/
+.venv/
+__pycache__/
+
+# Log files
+*.log
+logs/
+
+# Backup files
+*.bak
+*.zip
+*.rar
+*.7z
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE configuration
+.vscode/
+.idea/
+

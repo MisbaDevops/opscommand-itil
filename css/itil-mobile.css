@@ -1,0 +1,499 @@
+/* ==========================================================================
+   OpsCommand 360 — Isolated Mobile & Tablet Native-App Optimization Layer
+   File: css/itil-mobile.css
+   Scope: Strictly <= 900px (Zero impact on Desktop layout or Parts 01–50 JS)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  /* ------------------------------------------------------------------------
+     1. VIEWPORT, 60FPS MOBILE GLASS & PREVENT iOS INPUT AUTO-ZOOM
+     ------------------------------------------------------------------------ */
+  :root {
+    --topbar-h: 56px;
+    --tabs-h: 40px;
+    --blur-glass: blur(16px) saturate(150%);
+    --blur-heavy: blur(22px) saturate(165%);
+  }
+
+  html, body {
+    font-size: 14px;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Keep ambient orbs lightweight on mobile GPUs */
+  body::before,
+  body::after {
+    filter: blur(75px);
+    opacity: 0.65;
+    animation-duration: 28s;
+  }
+
+  .app-shell,
+  .main-column {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Prevent iOS Safari / Android Chrome zoom jump on form focus */
+  input[type="text"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="number"],
+  input[type="email"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable thumb tap targets */
+  .btn-primary,
+  .btn-secondary {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+  }
+
+  .icon-btn,
+  .icon-pill {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. LIQUID-GLASS LOGIN GATE (MOBILE KEYBOARD SAFE)
+     ------------------------------------------------------------------------ */
+  .auth-gate {
+    align-items: flex-start;
+    padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .auth-card {
+    margin: auto 0;
+    padding: 22px 18px;
+    border-radius: 22px;
+    max-width: 100%;
+  }
+
+  .auth-card-top { margin-bottom: 16px; }
+  .auth-hero { margin-bottom: 16px; }
+  .auth-avatar { width: 54px; height: 54px; font-size: 22px; margin-bottom: 10px; }
+  .auth-hero h1 { font-size: 20px; }
+  .auth-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .auth-footer { flex-direction: column; gap: 4px; text-align: center; }
+
+  /* ------------------------------------------------------------------------
+     3. SHELL: TOPBAR, SLIDE-IN SIDEBAR, WORKSPACE TABS & BOTTOM NAV
+     ------------------------------------------------------------------------ */
+  .sidebar {
+    width: min(86vw, 315px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .sidebar .mod-link {
+    padding: 11px 12px;
+    font-size: 13.5px;
+  }
+
+  .topbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .crumb-hub,
+  .crumb-sep {
+    display: none;
+  }
+
+  .crumb-mod {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .status-pill {
+    padding: 8px;
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
+  }
+
+  .workspace-tabs {
+    padding: 4px 10px 0;
+    gap: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .workspace-tabs::-webkit-scrollbar { display: none; }
+
+  .ws-tab {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .module-stage {
+    padding: 14px 12px calc(84px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Native App Frosted Bottom Bar */
+  .mobile-bottom-nav {
+    height: calc(62px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: 6px;
+    padding-right: 6px;
+    box-shadow: 0 -8px 28px rgba(2, 6, 23, 0.22);
+  }
+
+  .mob-btn {
+    border-radius: 12px;
+    margin: 5px 2px;
+    height: 48px;
+  }
+
+  .mob-btn.active {
+    background: rgba(124, 92, 255, 0.14);
+    transform: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. HOME CONTROL DECK (PART 01)
+     ------------------------------------------------------------------------ */
+  .hero-banner {
+    padding: 18px 16px;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .hero-banner h2 { font-size: 18px; }
+  .hero-banner p { font-size: 12.5px; }
+
+  .hero-clocks {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .clock-chip { padding: 9px 12px; font-size: 13px; }
+
+  /* Clean 2-Column KPI Cards across Home + Parts 02–08 */
+  .kpi-strip,
+  #moduleStage .vdb-stats,
+  #moduleStage .air-stats,
+  #moduleStage .lfd-stats,
+  #moduleStage .rbg-stats,
+  #moduleStage .diag-stats,
+  #moduleStage .tkq-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .kpi-card,
+  #moduleStage .vdb-stat,
+  #moduleStage .air-stat,
+  #moduleStage .lfd-stat,
+  #moduleStage .rbg-stat,
+  #moduleStage .diag-stat,
+  #moduleStage .tkq-stat {
+    padding: 13px 14px !important;
+  }
+
+  .kpi-value,
+  #moduleStage .vdb-stat-val,
+  #moduleStage .air-stat-val,
+  #moduleStage .lfd-stat-val,
+  #moduleStage .rbg-stat-val,
+  #moduleStage .diag-stat-val,
+  #moduleStage .tkq-stat-val {
+    font-size: 20px !important;
+  }
+
+  /* Horizontal Swipe Filter Bars & Sub-Tabs */
+  .hub-filter-bar,
+  #moduleStage .air-tabs,
+  #moduleStage .lfd-tabs,
+  #moduleStage .rbg-tabs,
+  #moduleStage .diag-tabs,
+  #moduleStage .tkq-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: 100%;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .hub-filter-bar::-webkit-scrollbar,
+  #moduleStage .air-tabs::-webkit-scrollbar,
+  #moduleStage .lfd-tabs::-webkit-scrollbar,
+  #moduleStage .rbg-tabs::-webkit-scrollbar,
+  #moduleStage .diag-tabs::-webkit-scrollbar,
+  #moduleStage .tkq-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-chip,
+  #moduleStage .air-tab,
+  #moduleStage .lfd-tab,
+  #moduleStage .rbg-tab,
+  #moduleStage .diag-tab,
+  #moduleStage .tkq-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 13px !important;
+    font-size: 12.5px !important;
+  }
+
+  .modules-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .mod-card { padding: 16px; }
+
+  /* ------------------------------------------------------------------------
+     5. SHARED MOBILE POLISH FOR PARTS 02–08 (AND UPCOMING MODULES)
+     ------------------------------------------------------------------------ */
+  #moduleStage .vdb-wrap,
+  #moduleStage .air-wrap,
+  #moduleStage .lfd-wrap,
+  #moduleStage .rbg-wrap,
+  #moduleStage .diag-wrap,
+  #moduleStage .tkq-wrap,
+  #moduleStage .tks-wrap {
+    gap: 14px !important;
+  }
+
+  #moduleStage .vdb-header,
+  #moduleStage .air-header,
+  #moduleStage .lfd-header,
+  #moduleStage .rbg-header,
+  #moduleStage .diag-header,
+  #moduleStage .tkq-header,
+  #moduleStage .tks-topbar {
+    padding: 16px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
+  }
+
+  #moduleStage .vdb-header h2,
+  #moduleStage .air-header h2,
+  #moduleStage .lfd-header h2,
+  #moduleStage .rbg-header h2,
+  #moduleStage .diag-header h2,
+  #moduleStage .tkq-header h2,
+  #moduleStage .tks-topbar h2 {
+    font-size: 17px !important;
+    line-height: 1.3;
+  }
+
+  #moduleStage .vdb-toolbar,
+  #moduleStage .lfd-toolbar,
+  #moduleStage .diag-toolbar,
+  #moduleStage .tkq-toolbar,
+  #moduleStage .tks-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  #moduleStage .vdb-toolbar > *,
+  #moduleStage .lfd-toolbar > *,
+  #moduleStage .diag-toolbar > *,
+  #moduleStage .tkq-toolbar > *,
+  #moduleStage .tks-actions > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  #moduleStage .vdb-card-head,
+  #moduleStage .air-card-head,
+  #moduleStage .lfd-card-head,
+  #moduleStage .rbg-card-head,
+  #moduleStage .diag-card-head,
+  #moduleStage .tkq-card-head,
+  #moduleStage .tks-card-head {
+    padding: 13px 15px !important;
+    font-size: 13.5px !important;
+  }
+
+  #moduleStage .vdb-card-body,
+  #moduleStage .air-card-body,
+  #moduleStage .lfd-card-body,
+  #moduleStage .rbg-card-body,
+  #moduleStage .diag-card-body,
+  #moduleStage .tks-card-body {
+    padding: 14px 15px !important;
+    gap: 12px !important;
+  }
+
+  /* Fix inline multi-column form grids (Parts 03, 04, 05) from overflowing */
+  #moduleStage [style*="grid-template-columns:1fr 1fr 1.4fr"],
+  #moduleStage [style*="grid-template-columns:1fr 1.4fr 1fr"],
+  #moduleStage [style*="grid-template-columns:220px 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Smooth Touch Scrolling on All Data Tables */
+  #moduleStage [style*="overflow-x:auto"] {
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -2px;
+  }
+
+  #moduleStage table th,
+  #moduleStage table td {
+    padding: 10px 11px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Part 04 Vendor Grid & Part 06 QA Cards */
+  #moduleStage .lfd-vendor-grid,
+  #moduleStage .diag-check-grid,
+  #moduleStage .diag-heal-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. PART 07 (TICKET QUEUE) — SWIPE-SNAP KANBAN & FULL-SCREEN DRAWER
+     ------------------------------------------------------------------------ */
+  #moduleStage .tkq-controls-card {
+    padding: 13px 14px !important;
+  }
+
+  #moduleStage .tkq-filter-row > * {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  #moduleStage .tkq-kanban {
+    display: flex !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+
+  #moduleStage .tkq-col {
+    flex: 0 0 84vw;
+    max-width: 340px;
+    min-height: 380px;
+    scroll-snap-align: center;
+  }
+
+  .tkq-drawer-backdrop {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .tkq-drawer {
+    max-width: 100% !important;
+    height: 92dvh !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+  }
+
+  .tkq-drawer-foot {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. PART 08 (SERVICE CONSOLE) — CASE & COMPOSER FIRST ON MOBILE
+     ------------------------------------------------------------------------ */
+  #moduleStage .tks-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Show active Case + Composer first, AI/L3 second, Case Switcher third */
+  #moduleStage .tks-grid > .tks-col:nth-child(2) { order: 1; }
+  #moduleStage .tks-grid > .tks-col:nth-child(3) { order: 2; }
+  #moduleStage .tks-grid > .tks-col:nth-child(1) { order: 3; }
+
+  #moduleStage .tks-mode-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #moduleStage .tks-mode-btn {
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  #moduleStage .tks-switch-list {
+    max-height: 220px;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. MODALS, COMMAND PALETTE & TOASTS (BOTTOM-SHEET FEEL)
+     ------------------------------------------------------------------------ */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .cmd-dialog,
+  .tkq-modal-box,
+  .vdb-modal-box {
+    max-width: 100% !important;
+    border-radius: 20px !important;
+    max-height: 88dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cmd-results { max-height: 55dvh; }
+  .cmd-footer { display: none; }
+
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  .toast {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
+/* Extra-Narrow Phones (<= 390px) */
+@media (max-width: 390px) {
+  .kpi-strip,
+  #moduleStage .vdb-stats,
+  #moduleStage .air-stats,
+  #moduleStage .lfd-stats,
+  #moduleStage .rbg-stats,
+  #moduleStage .diag-stats,
+  #moduleStage .tkq-stats {
+    gap: 8px !important;
+  }
+
+  #moduleStage .tks-props-grid,
+  .hero-clocks {
+    grid-template-columns: 1fr !important;
+  }
+}

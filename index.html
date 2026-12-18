@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpsCommand 360 — ITIL v4, AIOps & Team Lead OS</title>
+  <meta name="description" content="Modular 60-part ITIL v4 Ticketing, Datadog-Style Observability, Learning Studio & Support Team Lead Operating System." />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./opscommand-icon.svg" />
+  <link rel="stylesheet" href="css/itil-core.css" />
+<link rel="stylesheet" href="css/itil-mobile.css" />
+<link rel="stylesheet" href="css/itil-ux-pro.css" />
+<link rel="stylesheet" href="css/itil-liquid-theme.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       LIQUID-GLASS ACCESS GATE (DAYANIDHI WORKSPACE LOCK)
+       ========================================================= -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-bg-orb orb-1"></div>
+    <div class="auth-bg-orb orb-2"></div>
+    <div class="auth-bg-orb orb-3"></div>
+
+    <div class="auth-card">
+      <div class="auth-card-top">
+        <div class="auth-brand">
+          <span class="brand-hex">◆</span>
+          <div>
+            <div class="brand-name">OpsCommand 360</div>
+            <div class="brand-sub">ITIL v4 • Datadog AIOps • Support OS</div>
+          </div>
+        </div>
+        <button type="button" id="authThemeBtn" class="icon-pill" title="Toggle Dark/Light Glass">
+          <span id="authThemeIcon">☀️</span>
+        </button>
+      </div>
+
+      <div class="auth-hero">
+        <div class="auth-avatar">D</div>
+        <h1 id="authTitle">Welcome back, Dayanidhi</h1>
+        <p class="auth-role-badge">Product Support Specialist &bull; Team Lead</p>
+      </div>
+
+      <form id="authForm" class="auth-form" autocomplete="off">
+        <div class="field-group">
+          <label for="authUser">Workspace ID / Username</label>
+          <input type="text" id="authUser" value="Dayanidhi" placeholder="Enter username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="authPass">Passkey</label>
+          <div class="pass-wrap">
+            <input type="password" id="authPass" placeholder="Enter workspace password" required autofocus />
+            <button type="button" id="authShowPass" class="pass-toggle" aria-label="Show password">SHOW</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="authStartRole">Launch Workspace Perspective</label>
+          <select id="authStartRole">
+            <option value="lead" selected>Team Lead Command (QA, Rosters, KPIs + Full Ops)</option>
+            <option value="specialist">Product Support Specialist (Ticketing, Logs, Bug Repro)</option>
+            <option value="exec">Executive / Stakeholder View (Read-Only Dashboards)</option>
+          </select>
+        </div>
+
+        <div class="auth-row">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="authRemember" checked />
+            <span>Keep unlocked on this browser</span>
+          </label>
+          <span class="auth-hint">60-Module Isolated OS</span>
+        </div>
+
+        <div id="authError" class="auth-error" hidden></div>
+
+        <button type="submit" class="btn-primary btn-unlock">
+          <span>Unlock OpsCommand 360</span>
+          <span class="arrow">→</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Zero-Regression Modular Shell v1.0</span>
+        <span>Shortcut: <code>Alt+L</code> to Lock</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MASTER OS APPLICATION SHELL
+       ========================================================= -->
+  <div id="appShell" class="app-shell" hidden>
+
+    <!-- LEFT MULTI-TIER SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <button type="button" id="brandHomeBtn" class="sidebar-brand" title="Command Center Home">
+          <span class="brand-hex">◆</span>
+          <div class="brand-text">
+            <strong>OpsCommand 360</strong>
+            <small>ITIL-OS • 60 Modules</small>
+          </div>
+        </button>
+        <button type="button" id="sidebarCloseMobile" class="icon-btn mobile-only" aria-label="Close Menu">✕</button>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <input type="search" id="menuFilterInput" placeholder="Filter 60 tools... (e.g. Datadog, SLA)" />
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="user-mini-avatar">D</div>
+          <div class="user-mini-info">
+            <div class="user-mini-name">Dayanidhi</div>
+            <div class="user-mini-sub" id="sidebarRoleLabel">Team Lead Mode</div>
+          </div>
+        </div>
+        <button type="button" id="sidebarLockBtn" class="icon-btn" title="Lock Workspace (Alt+L)">🔒</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="main-column">
+
+      <!-- TOP COMMAND BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="icon-btn" title="Toggle Menu">☰</button>
+          <div class="breadcrumb">
+            <span id="crumbHub" class="crumb-hub">Core OS</span>
+            <span class="crumb-sep">/</span>
+            <span id="crumbModule" class="crumb-mod">Command Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <button type="button" id="cmdPaletteBtn" class="cmd-trigger" title="Open Command Palette (Ctrl+K)">
+            <span class="cmd-icon">⌘</span>
+            <span class="cmd-text">Jump to any of 60 ITIL / Datadog / AI tools...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Role Switcher -->
+          <div class="role-switcher" role="group" aria-label="Role View Switcher">
+            <button type="button" class="role-btn" data-role="specialist" title="Product Support Specialist View">Specialist</button>
+            <button type="button" class="role-btn active" data-role="lead" title="Team Lead View">Team Lead</button>
+            <button type="button" class="role-btn" data-role="exec" title="Executive Read-Only View">Exec</button>
+          </div>
+
+          <!-- Status Indicators (Hooked by Parts 03 & 04) -->
+          <button type="button" id="liveSyncPill" class="status-pill" title="Live Public Feeds (Part 04)">
+            <span class="dot dot-warn"></span>
+            <span class="pill-text">Sync</span>
+          </button>
+          <button type="button" id="aiEnginePill" class="status-pill" title="AI Gateway & Fallback (Part 03)">
+            <span class="dot dot-ok"></span>
+            <span class="pill-text">AI Local</span>
+          </button>
+
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme">☀️</button>
+          <button type="button" id="topLockBtn" class="icon-btn" title="Lock Workspace (Alt+L)">🔒</button>
+        </div>
+      </header>
+
+      <!-- OPEN WORKSPACE TABS BAR -->
+      <div id="workspaceTabs" class="workspace-tabs" role="tablist"></div>
+
+      <!-- DYNAMIC MODULE MOUNT STAGE -->
+      <main id="moduleStage" class="module-stage" tabindex="-1"></main>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Quick Hubs">
+        <button type="button" data-quick="ops-home" class="mob-btn active"><span>◆</span><small>Home</small></button>
+        <button type="button" data-quick="itil-ticket-queue" class="mob-btn"><span>🎫</span><small>Tickets</small></button>
+        <button type="button" data-quick="obs-datadog-dash" class="mob-btn"><span>📈</span><small>Datadog</small></button>
+        <button type="button" data-quick="lead-handover-brief" class="mob-btn"><span>👥</span><small>Lead</small></button>
+        <button type="button" id="mobCmdBtn" class="mob-btn"><span>⌘</span><small>All 60</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CTRL+K GLOBAL COMMAND PALETTE MODAL
+       ========================================================= -->
+  <div id="cmdModal" class="modal-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-row">
+        <span class="cmd-search-icon">🔍</span>
+        <input type="text" id="cmdSearchInput" placeholder="Search 60 modules, hubs, or actions (e.g. 'ticket', 'datadog', 'lock', 'light')..." />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><code>↑↓</code> Navigate</span>
+        <span><code>Enter</code> Open</span>
+        <span><code>Alt+L</code> Lock Screen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- CORE RUNTIME (PART 01) -->
+  <script src="js/itil-core.js"></script>
+  <script src="js/itil-vault-db.js"></script>
+  <script src="js/itil-ai-router.js"></script>
+  <script src="js/itil-live-feeds.js"></script>
+  <script src="js/itil-rbac-guard.js"></script>
+  <script src="js/itil-diagnostics.js"></script>
+  <script src="js/itil-ticket-queue.js"></script>
+  <script src="js/itil-ticket-studio.js"></script>
+  <script src="js/itil-ai-triage.js"></script>
+  <script src="js/itil-sla-engine.js"></script>
+  <script src="js/itil-macro-forge.js"></script>
+  <script src="js/itil-service-catalog.js"></script>
+  <script src="js/itil-repro-sandbox.js"></script>
+  <script src="js/itil-csat-pulse.js"></script>
+  <script src="js/itil-ticket-sql.js"></script>
+  <script src="js/obs-datadog-dash.js"></script>
+  <script src="js/obs-log-cluster.js"></script>
+  <script src="js/obs-apm-traces.js"></script>
+  <script src="js/obs-synthetics.js"></script>
+  <script src="js/obs-alert-correlator.js"></script>
+  <script src="js/obs-slo-budget.js"></script>
+  <script src="js/obs-k8s-capacity.js"></script>
+  <script src="js/obs-deploy-radar.js"></script>
+  <script src="js/itil-problem-rca.js"></script>
+  <script src="js/itil-kedb-vault.js"></script>
+  <script src="js/itil-change-cab.js"></script>
+  <script src="js/itil-change-calendar.js"></script>
+  <script src="js/itil-postmortem-studio.js"></script>
+  <script src="js/itil-cve-security.js"></script>
+  <script src="js/itil-cmdb-explorer.js"></script>
+  <script src="js/itil-impact-graph.js"></script>
+  <script src="js/itil-itam-lifecycle.js"></script>
+  <script src="js/itil-drift-auditor.js"></script>
+  <script src="js/lead-shift-roster.js"></script>
+  <script src="js/lead-load-balancer.js"></script>
+  <script src="js/lead-qa-grader.js"></script>
+  <script src="js/lead-handover-brief.js"></script>
+  <script src="js/lead-coaching-1on1.js"></script>
+  <script src="js/lead-backlog-groomer.js"></script>
+  <script src="js/lead-kpi-scorecard.js"></script>
+  <script src="js/kb-sop-studio.js"></script>
+  <script src="js/kb-rag-copilot.js"></script>
+  <script src="js/kb-incident-sim.js"></script>
+  <script src="js/kb-itil-drills.js"></script>
+  <!-- Part 45: SRE & ITIL v4 Video Learning Studio (12 Parts — Months + Weeks) -->
+  <script src="js/academy/acad-core-styles.js"></script>
+  <script src="js/academy/acad-itil-syllabus.js"></script>
+  <script src="js/academy/acad-videos-itil.js"></script>
+  <script src="js/academy/acad-videos-sre.js"></script>
+  <script src="js/academy/acad-live-sync.js"></script>
+  <script src="js/academy/acad-player.js"></script>
+  <script src="js/academy/acad-playlist-bar.js"></script>
+  <script src="js/academy/acad-ai-picks.js"></script>
+  <script src="js/academy/acad-chapters-popover.js"></script>
+  <script src="js/academy/acad-notes-transcript.js"></script>
+  <script src="js/academy/acad-ai-tutor.js"></script>
+  <script src="js/kb-video-academy.js"></script> 
+  <script src="js/sys-floating-copilot.js"></script>
+  <script src="js/sys-workflow-automator.js"></script>
+  <script src="js/sys-report-publisher.js"></script>
+  <script src="js/sys-ux-accessibility.js"></script>
+  <script src="js/sys-pwa-deployer.js"></script>
+  <script src="js/sys-ai-crosshub-bridge.js"></script>
+  <script src="js/sys-cert-responsive-kit.js"></script>
+  <script src="js/cert-exam-engine.js"></script>
+  <script src="js/cert-itil4-blueprint.js"></script>
+  <script src="js/cert-itil4-mocks.js"></script>
+  <script src="js/cert-itil4-appsupport-labs.js"></script>
+  <script src="js/cert-readiness-command.js"></script>
+  <script src="js/cert-itil4-pocket-cram.js"></script>
+  <script src="js/cert-itil4-capstone-sim.js"></script>
+  <script src="js/cert-itil4-interview-studio.js"></script>
+  <script src="js/cert-itil4-exam-tactics.js"></script>
+  <script src="js/itil-ux-pro.js"></script>
+  <script src="js/itil-liquid-theme.js"></script>
+  <script src="js/itil-ux-shell-fix.js"></script>
+</body>
+</html>
